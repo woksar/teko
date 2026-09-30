@@ -1,0 +1,75 @@
+{
+  "name": "@rawcodebrothers/teko",
+  "version": "0.1.0",
+  "description": "The shared lint, format, TypeScript and commit hook standards of Rawcode Brothers.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rawcodebrothers/teko.git"
+  },
+  "files": [
+    "dist",
+    "tsconfig",
+    "presets"
+  ],
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    "./oxlint": {
+      "types": "./dist/oxlint.d.ts",
+      "import": "./dist/oxlint.js"
+    },
+    "./oxfmt": {
+      "types": "./dist/oxfmt.d.ts",
+      "import": "./dist/oxfmt.js"
+    },
+    "./anti-slop": {
+      "types": "./dist/anti-slop.d.ts",
+      "import": "./dist/anti-slop.js"
+    },
+    "./tsconfig/library.json": "./tsconfig/library.json",
+    "./tsconfig/service.json": "./tsconfig/service.json",
+    "./lefthook.yml": "./presets/lefthook.yml"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "scripts": {
+    "format": "oxfmt",
+    "format:check": "oxfmt --check",
+    "lint": "oxlint --type-aware",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "tsdown",
+    "check:package": "publint && attw --pack . --profile esm-only",
+    "knip": "knip",
+    "changeset": "changeset",
+    "prepare": "lefthook install || true"
+  },
+  "dependencies": {
+    "@oxlint/plugins": "1.86.0"
+  },
+  "devDependencies": {
+    "@arethetypeswrong/cli": "0.18.5",
+    "@changesets/cli": "3.0.3",
+    "@types/node": "26.6.3",
+    "knip": "6.38.0",
+    "lefthook": "2.1.15",
+    "oxfmt": "0.71.0",
+    "oxlint": "1.86.0",
+    "oxlint-tsgolint": "7.0.2003",
+    "publint": "0.3.24",
+    "tsdown": "0.23.0",
+    "typescript": "7.0.2",
+    "vitest": "5.0.2"
+  },
+  "peerDependencies": {
+    "oxfmt": ">=0.71.0",
+    "oxlint": ">=1.86.0",
+    "oxlint-tsgolint": ">=7.0.2003"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "bun@1.3.13"
+}
