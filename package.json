@@ -24,7 +24,6 @@
       "import": "./dist/oxfmt.js"
     },
     "./anti-slop": {
-      "types": "./dist/anti-slop.d.ts",
       "import": "./dist/anti-slop.js"
     },
     "./tsconfig/library.json": "./tsconfig/library.json",
@@ -37,15 +36,16 @@
   "scripts": {
     "format": "oxfmt",
     "format:check": "oxfmt --check",
-    "lint": "oxlint --type-aware",
+    "lint": "oxlint --type-aware --disable-nested-config",
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.anti-slop.json",
     "test": "vitest run",
-    "build": "tsdown",
+    "build": "rm -rf dist && tsdown",
     "check:package": "publint && attw --pack . --profile esm-only",
     "knip": "knip",
     "changeset": "changeset",
     "prepare": "lefthook install || true",
-    "test:anti-slop": "node scripts/test-anti-slop.ts"
+    "test:anti-slop": "node scripts/test-anti-slop.ts",
+    "check:preset": "node scripts/check-preset.ts"
   },
   "dependencies": {
     "@oxlint/plugins": "1.86.0"
