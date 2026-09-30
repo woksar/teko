@@ -1,0 +1,52 @@
+name: Publish
+
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          registry-url: 'https://npm.pkg.github.com'
+          scope: '@rawcodebrothers'
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.3.13
+
+      - name: Tag matches the version
+        run: test "v$(jq -r .version package.json)" = "$GITHUB_REF_NAME"
+
+      - name: Install
+        run: bun install --frozen-lockfile
+
+      - name: Verify
+        run: |
+          bun run format:check
+          bun run lint
+          bun run typecheck
+          bun run test
+          bun run test:anti-slop
+
+      - name: Build
+        run: bun run build
+
+      - name: Check the package
+        run: |
+          bun run check:package
+          bun run knip
+          bun run check:preset
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
