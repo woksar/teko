@@ -40,7 +40,7 @@
     "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.anti-slop.json",
     "test": "vitest run",
     "build": "rm -rf dist && tsdown",
-    "check:package": "publint && attw --pack . --profile esm-only",
+    "check:package": "publint && attw --pack . --profile esm-only --exclude-entrypoints ./anti-slop ./tsconfig/library.json ./tsconfig/service.json ./lefthook.yml",
     "knip": "knip",
     "changeset": "changeset",
     "prepare": "lefthook install || true",
