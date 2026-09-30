@@ -6,7 +6,7 @@ type RuleMap = NonNullable<OxlintConfig['rules']>;
 
 export const ANTI_SLOP_PLUGIN = 'anti-slop';
 
-export const RAWCODE_LINT_IGNORES: readonly string[] = ['dist/**', 'coverage/**'];
+export const RAWCODE_LINT_IGNORES: readonly string[] = ['dist/**', 'coverage/**', '*.config.ts'];
 
 export const TYPE_SAFETY_RULES: RuleMap = {
   'typescript/no-explicit-any': 'error',
