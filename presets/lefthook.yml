@@ -7,4 +7,7 @@ pre-commit:
       stage_fixed: true
     lint:
       glob: '*.ts'
+      exclude:
+        - '*.config.ts'
+        - 'test-fixtures/**'
       run: bunx oxlint --type-aware --disable-nested-config {staged_files}
