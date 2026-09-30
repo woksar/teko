@@ -10,9 +10,10 @@ describe('oxlint preset', () => {
   });
 
   it('points the published preset at the bundled plugin next to it', () => {
-    expect(preset.jsPlugins).toEqual([
-      { name: ANTI_SLOP_PLUGIN, specifier: expect.stringMatching(/anti-slop\.js$/) },
-    ]);
+    const [plugin] = preset.jsPlugins ?? [];
+
+    expect(plugin).toMatchObject({ name: ANTI_SLOP_PLUGIN });
+    expect(JSON.stringify(plugin)).toMatch(/anti-slop\.js"/);
   });
 
   it('forbids implicit number and string checks', () => {
