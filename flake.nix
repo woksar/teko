@@ -1,0 +1,28 @@
+{
+  inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/nixos-26.05-small";
+  };
+
+  outputs = {
+    nixpkgs,
+    ...
+  }: let
+    inherit (nixpkgs.lib) genAttrs;
+    inherit (nixpkgs.lib.systems) flakeExposed;
+    forAllSystems = f:
+      genAttrs flakeExposed (system:
+        f (import nixpkgs {inherit system;}));
+  in {
+    devShells = forAllSystems (pkgs: let
+      inherit (pkgs) mkShell;
+    in {
+      default = mkShell {
+        name = "teko";
+        packages = with pkgs; [
+          bun
+          nodejs_24
+        ];
+      };
+    });
+  };
+}
