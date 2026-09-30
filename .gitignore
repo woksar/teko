@@ -1,0 +1,20 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+
+# test / coverage
+coverage/
+
+# direnv / nix
+.direnv/
+
+# logs and env
+*.log
+.env
+.env.*
+!.env.example
+
+# editor / OS
+.DS_Store
