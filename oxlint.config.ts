@@ -8,5 +8,5 @@ const antiSlopSource = fileURLToPath(new URL('./src/anti-slop/index.ts', import.
 
 export default defineConfig({
   extends: [createOxlintPreset(antiSlopSource)],
-  ignorePatterns: ['src/anti-slop/**'],
+  ignorePatterns: ['src/anti-slop/**', 'test-fixtures/**'],
 });
