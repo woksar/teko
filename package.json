@@ -44,7 +44,8 @@
     "check:package": "publint && attw --pack . --profile esm-only",
     "knip": "knip",
     "changeset": "changeset",
-    "prepare": "lefthook install || true"
+    "prepare": "lefthook install || true",
+    "test:anti-slop": "node scripts/test-anti-slop.ts"
   },
   "dependencies": {
     "@oxlint/plugins": "1.86.0"
