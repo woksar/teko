@@ -1,0 +1,47 @@
+name: Automerge
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >-
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Merge patch and minor updates
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          pr=$(gh pr list --repo "$REPO" --head "$BRANCH" --author 'app/dependabot' --state open \
+            --json number,headRefOid --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+
+          if [ -z "$pr" ]; then
+            echo "No open Dependabot pull request for $HEAD_SHA."
+            exit 0
+          fi
+
+          metadata=$(gh pr view "$pr" --repo "$REPO" --json commits --jq '.commits[].messageBody')
+
+          if ! echo "$metadata" | grep -q 'update-type: version-update:semver-'; then
+            echo "No update type in the commit metadata. Left for review."
+            exit 0
+          fi
+
+          if echo "$metadata" | grep -q 'update-type: version-update:semver-major'; then
+            echo "Major update. Left for review."
+            exit 0
+          fi
+
+          gh pr merge "$pr" --repo "$REPO" --rebase
