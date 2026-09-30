@@ -1,0 +1,41 @@
+name: Anti-slop upstream
+
+on:
+  schedule:
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Open an issue when upstream has new commits
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+        run: |
+          pinned=$(grep -oE '[0-9a-f]{40}' src/anti-slop/UPSTREAM.md | head -1)
+          latest=$(gh api repos/dmmulroy/anti-slop/commits/main --jq .sha)
+
+          if [ "$pinned" = "$latest" ]; then
+            echo "Vendored anti-slop is up to date at $pinned."
+            exit 0
+          fi
+
+          title="Update the vendored anti-slop to ${latest:0:7}"
+          open=$(gh issue list --repo "$REPO" --state open --search "$title in:title" --json number --jq 'length')
+
+          if [ "$open" != "0" ]; then
+            echo "An issue is already open for $latest."
+            exit 0
+          fi
+
+          gh issue create --repo "$REPO" --title "$title" --body "Upstream dmmulroy/anti-slop moved from \`$pinned\` to \`$latest\`: https://github.com/dmmulroy/anti-slop/compare/$pinned...$latest
+
+          Copy \`src/index.ts\`, \`src/rules\`, \`src/shared\`, and \`src/vendor\` into \`src/anti-slop\`, update the commit in \`src/anti-slop/UPSTREAM.md\`, and run the checks."
