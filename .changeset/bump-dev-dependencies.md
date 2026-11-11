@@ -1,4 +1,0 @@
----
----
-
-Bump development dependencies only.
