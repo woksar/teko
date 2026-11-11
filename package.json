@@ -1,6 +1,6 @@
 {
   "name": "@woksar/teko",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "The shared lint, format, TypeScript and commit hook standards of Rawcode Brothers.",
   "license": "UNLICENSED",
   "repository": {
