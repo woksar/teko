@@ -17,7 +17,7 @@ jobs:
         with:
           node-version: 24
           registry-url: 'https://npm.pkg.github.com'
-          scope: '@rawcodebrothers'
+          scope: '@woksar'
 
       - uses: oven-sh/setup-bun@v2
         with:

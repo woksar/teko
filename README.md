@@ -2,30 +2,30 @@
   <img src="assets/logo.png" alt="Teko, by Rawcode Brothers" width="480">
 </p>
 
-# @rawcodebrothers/teko
+# @woksar/teko
 
 _Tekó_ means "way of being, norm" in Tupi-Guarani. Teko holds the standards that every Rawcode Brothers repository shares: the lint rules, the format, the TypeScript options, and the pre-commit hook. A repository extends Teko instead of copying config files, and Dependabot brings each new rule to every repository as a pull request.
 
-| Entry                                         | For                                             |
-| --------------------------------------------- | ----------------------------------------------- |
-| `@rawcodebrothers/teko/oxlint`                | The lint preset for `oxlint.config.ts`          |
-| `@rawcodebrothers/teko/oxfmt`                 | The format preset for `oxfmt.config.ts`         |
-| `@rawcodebrothers/teko/tsconfig/library.json` | Published packages, with `isolatedDeclarations` |
-| `@rawcodebrothers/teko/tsconfig/service.json` | Bun services                                    |
-| `@rawcodebrothers/teko/lefthook.yml`          | The pre-commit hook                             |
+| Entry                                | For                                             |
+| ------------------------------------ | ----------------------------------------------- |
+| `@woksar/teko/oxlint`                | The lint preset for `oxlint.config.ts`          |
+| `@woksar/teko/oxfmt`                 | The format preset for `oxfmt.config.ts`         |
+| `@woksar/teko/tsconfig/library.json` | Published packages, with `isolatedDeclarations` |
+| `@woksar/teko/tsconfig/service.json` | Bun services                                    |
+| `@woksar/teko/lefthook.yml`          | The pre-commit hook                             |
 
 ## Install
 
 The package is private. It lives in GitHub Packages. The `.npmrc` of the repository needs:
 
 ```ini
-@rawcodebrothers:registry=https://npm.pkg.github.com
+@woksar:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 save-exact=true
 ```
 
 ```sh
-bun add --dev --exact @rawcodebrothers/teko oxlint oxlint-tsgolint oxfmt lefthook
+bun add --dev --exact @woksar/teko oxlint oxlint-tsgolint oxfmt lefthook
 ```
 
 `oxlint`, `oxlint-tsgolint`, and `oxfmt` are peer dependencies. If `bun add` puts them under `peerDependencies` with an exact version, move them back to `devDependencies`.
@@ -35,7 +35,7 @@ bun add --dev --exact @rawcodebrothers/teko oxlint oxlint-tsgolint oxfmt lefthoo
 `oxlint.config.ts`:
 
 ```ts
-import teko from '@rawcodebrothers/teko/oxlint';
+import teko from '@woksar/teko/oxlint';
 import { defineConfig } from 'oxlint';
 
 export default defineConfig({ extends: [teko] });
@@ -44,7 +44,7 @@ export default defineConfig({ extends: [teko] });
 `oxfmt.config.ts`:
 
 ```ts
-import teko from '@rawcodebrothers/teko/oxfmt';
+import teko from '@woksar/teko/oxfmt';
 
 export default {
   ...teko,
@@ -56,7 +56,7 @@ export default {
 
 ```json
 {
-  "extends": "@rawcodebrothers/teko/tsconfig/library.json",
+  "extends": "@woksar/teko/tsconfig/library.json",
   "include": ["src"]
 }
 ```
@@ -67,7 +67,7 @@ For a Bun service, extend `tsconfig/service.json` and add the `paths` of the rep
 
 ```yaml
 extends:
-  - node_modules/@rawcodebrothers/teko/presets/lefthook.yml
+  - node_modules/@woksar/teko/presets/lefthook.yml
 ```
 
 `package.json` scripts:
