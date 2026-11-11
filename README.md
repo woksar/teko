@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/logo.png" alt="Teko, by Rawcode Brothers" width="480">
+  <img src="assets/logo.png" alt="Teko, by Woksar" width="480">
 </p>
 
 # @woksar/teko
 
-_Tekó_ means "way of being, norm" in Tupi-Guarani. Teko holds the standards that every Rawcode Brothers repository shares: the lint rules, the format, the TypeScript options, and the pre-commit hook. A repository extends Teko instead of copying config files, and Dependabot brings each new rule to every repository as a pull request.
+_Tekó_ means "way of being, norm" in Tupi-Guarani. Teko holds the standards that every Woksar repository shares: the lint rules, the format, the TypeScript options, and the pre-commit hook. A repository extends Teko instead of copying config files, and Dependabot brings each new rule to every repository as a pull request.
 
 | Entry                                | For                                             |
 | ------------------------------------ | ----------------------------------------------- |
