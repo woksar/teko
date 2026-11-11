@@ -1,5 +1,11 @@
 # @woksar/teko
 
+## 0.1.2
+
+### Patch Changes
+
+- 232b28d: Replace the old studio name with Woksar in the package description and the documents.
+
 ## 0.1.1
 
 ### Patch Changes
