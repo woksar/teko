@@ -12,7 +12,7 @@ updates:
       prefix: chore(deps)
       prefix-development: chore(deps-dev)
     groups:
-      rawcode:
+      woksar:
         patterns: ['@woksar/*']
       production:
         dependency-type: production
