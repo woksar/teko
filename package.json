@@ -48,7 +48,7 @@
     "check:preset": "node scripts/check-preset.ts"
   },
   "dependencies": {
-    "@oxlint/plugins": "1.92.0"
+    "@oxlint/plugins": "1.93.0"
   },
   "devDependencies": {
     "@arethetypeswrong/cli": "0.18.5",
