@@ -144,6 +144,22 @@ function isCJSRequire(node: ASTNode): boolean {
 }
 
 /**
+ * oxlint 1.96+ lists an `attributes` visitor key on `TSModuleDeclaration` but
+ * leaves it undefined on `declare global`, so its range lookup throws there.
+ * Such a brace never closes a block or a switch, so no node is the right answer.
+ */
+function nodeAtRangeIndex(sourceCode: SourceCode, index: number): ASTNode | null {
+  try {
+    return sourceCode.getNodeByRangeIndex(index)
+  }
+  catch (error) {
+    if (error instanceof TypeError)
+      return null
+    throw error
+  }
+}
+
+/**
  * Checks whether the given node is a block-like statement.
  * This checks the last token of the node is the closing brace of a block.
  * @param sourceCode The source code to get tokens.
@@ -174,7 +190,7 @@ function isBlockLikeStatement(
   const lastToken = sourceCode.getLastToken(node, isNotSemicolonToken)
   const belongingNode
     = lastToken && isClosingBraceToken(lastToken)
-      ? sourceCode.getNodeByRangeIndex(lastToken.range[0])
+      ? nodeAtRangeIndex(sourceCode, lastToken.range[0])
       : null
 
   return (
