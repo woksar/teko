@@ -19,6 +19,7 @@ tester.run("anti-slop/require-readable-spacing", requireReadableSpacingRule, {
     "function f() {\n// return docs\nreturn 1;\n}",
     "const a = 1;\n\n\nconst b = 2;",
     "switch (x) { case 1: case 2: go(); break; default: stop(); }",
+    "declare global {\n  interface Window {\n    zaqi?: string;\n  }\n}\n\nexport const a = 1;",
   ],
   invalid: [
     { code: "const a = 1;\nconst b = 2;", output: "const a = 1;\n\nconst b = 2;", errors: [error] },
