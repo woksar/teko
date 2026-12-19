@@ -1,6 +1,6 @@
 {
   "name": "@woksar/teko",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "The shared lint, format, TypeScript and commit hook standards of Woksar.",
   "license": "UNLICENSED",
   "repository": {
