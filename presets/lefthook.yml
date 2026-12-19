@@ -10,4 +10,4 @@ pre-commit:
       exclude:
         - '*.config.ts'
         - 'test-fixtures/**'
-      run: bunx oxlint --type-aware --disable-nested-config {staged_files}
+      run: bunx oxlint --type-aware --disable-nested-config --no-error-on-unmatched-pattern {staged_files}
