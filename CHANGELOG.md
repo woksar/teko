@@ -1,5 +1,11 @@
 # @woksar/teko
 
+## 0.1.3
+
+### Patch Changes
+
+- 9e361f1: Keep the spacing rule working after a `declare global` block on oxlint 1.96 and later, and let the lint hook pass when every staged file is ignored.
+
 ## 0.1.2
 
 ### Patch Changes
